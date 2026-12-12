@@ -1,3 +1,8 @@
-frontend/* linguist-vendored
+# Keep source languages visible on GitHub (do not vendor admin UI).
 VERSION export-subst
 * text=auto eol=lf
+*.go linguist-language=Go
+*.js linguist-language=JavaScript
+*.ts linguist-language=TypeScript
+*.css linguist-language=CSS
+*.html linguist-language=HTML
