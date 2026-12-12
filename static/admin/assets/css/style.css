@@ -1,90 +1,117 @@
-/* Fonts */
+/* Fonts — MODE Design System uses Ubuntu */
 @font-face {
-  font-family: 'Geist';
-  font-weight: 100 900;
+  font-family: 'Ubuntu';
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
-  src: url('./fonts/Geist-Variable.woff2') format('woff2');
+  src: url('./fonts/Ubuntu-Regular.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: 'Geist';
-  font-weight: 100 900;
-  font-style: italic;
+  font-family: 'Ubuntu';
+  font-weight: 500;
+  font-style: normal;
   font-display: swap;
-  src: url('./fonts/Geist-Italic-Variable.woff2') format('woff2');
+  src: url('./fonts/Ubuntu-Medium.woff2') format('woff2');
 }
 
-/* Theme */
+@font-face {
+  font-family: 'Ubuntu';
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url('./fonts/Ubuntu-Bold.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Ubuntu';
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  src: url('./fonts/Ubuntu-Italic.woff2') format('woff2');
+}
+
+/* Theme — Cursor Black neutrals (no navy). Content #181818, chrome #141414,
+   overlays from #E4E4E4 at low alpha (Cursor Dark Anysphere). */
 * {
-    --body: light-dark(#f9f9f9, #0a0b0d);
-    --card: light-dark(#fff, #14161a);
-    --faint: light-dark(#fafafa, #191b1f);
-    --muted: light-dark(#f4f4f5, #1d1f25);
-    --secondary: light-dark(#f4f4f5, #24262c);
-    --accent: light-dark(#f4f4f5, #2b2f36);
-    --background: light-dark(#fff, #212429);
-    --foreground: light-dark(#09090b, #f7f8f8);
-    --card-foreground: light-dark(#09090b, #f7f8f8);
-    --secondary-foreground: light-dark(#574747, #eceef1);
-    --muted-foreground: light-dark(#7a7a7a, #8a8f98);
-    --faint-foreground: light-dark(#a1a1aa, #767a83);
-    --primary: light-dark(#0055d4, #4f8ce6);
-    --ring: light-dark(#0055d4, #4f8ce6);
-    --border: light-dark(#e5e7eb, #2d3139);
-    --input: light-dark(#d4d4d8, #3a3e47);
-    --danger: light-dark(#d32f2f, #f2686e);
-    --success: light-dark(#008032, #52c290);
-    --warning: light-dark(#a65b00, #e6b95c);
-    --shadow-tint-1: light-dark(rgb(0 0 0 / 0.05), rgb(0 0 0 / 0.4));
-    --shadow-tint-2: light-dark(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.5));
-    --shadow-tint-3: light-dark(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.6));
-    --shadow-small: 0 1px 2px 0 var(--shadow-tint-1);
-    --shadow-medium: 0 1px 3px 0 var(--shadow-tint-2), 0 1px 2px -1px var(--shadow-tint-2);
-    --shadow-large: 0 4px 6px -1px var(--shadow-tint-3), 0 2px 4px -2px var(--shadow-tint-3);
+    --cursor-base: #e4e4e4;
+    --cursor-chrome: #141414;
+    --cursor-content: #181818;
+
+    --body: var(--cursor-content);
+    --card: color-mix(in srgb, var(--cursor-base) 4%, var(--cursor-content));
+    --faint: var(--cursor-chrome);
+    --muted: color-mix(in srgb, var(--cursor-base) 4%, var(--cursor-content));
+    --secondary: color-mix(in srgb, var(--cursor-base) 7%, var(--cursor-content));
+    --accent: color-mix(in srgb, var(--cursor-base) 12%, var(--cursor-content));
+    --background: var(--cursor-content);
+    --foreground: color-mix(in srgb, var(--cursor-base) 92%, transparent);
+    --card-foreground: color-mix(in srgb, var(--cursor-base) 92%, transparent);
+    --secondary-foreground: color-mix(in srgb, var(--cursor-base) 92%, transparent);
+    --muted-foreground: color-mix(in srgb, var(--cursor-base) 55%, transparent);
+    --faint-foreground: color-mix(in srgb, var(--cursor-base) 37%, transparent);
+    --primary: var(--cursor-base);
+    --primary-foreground: var(--cursor-chrome);
+    --ring: color-mix(in srgb, var(--cursor-base) 15%, transparent);
+    --border: color-mix(in srgb, var(--cursor-base) 7%, transparent);
+    --input: color-mix(in srgb, var(--cursor-base) 7%, transparent);
+    --danger: #e34671;
+    --danger-foreground: var(--cursor-chrome);
+    --success: #3fa266;
+    --success-foreground: #ffffff;
+    --warning: #f1b467;
+    --warning-foreground: var(--cursor-chrome);
+    /* Cursor: depth from luminance, not heavy shadows */
+    --shadow-small: none;
+    --shadow-medium: none;
+    --shadow-large: none;
+
+    --radius-small: 0.375rem;
+    --radius-medium: 0.5rem;
+    --radius-large: 0.625rem;
 
     --container-max: 1300px;
-    --font-sans: "Geist", system-ui, sans-serif;
+    --font-sans: "Ubuntu", system-ui, sans-serif;
 
-    /* For badges. */
-    --tone-neutral: light-dark(#666, #9ea3ad);
-    --tone-neutral-bg: light-dark(#f5f5f5, rgb(255 255 255 / 0.06));
-    --tone-blue: light-dark(#1a5fd4, #5eabfa);
-    --tone-blue-bg: light-dark(#e4ecfe, rgb(94 171 250 / 0.13));
-    --tone-violet: light-dark(#6b4fd6, #b3a4fb);
-    --tone-violet-bg: light-dark(#efeafe, rgb(179 164 251 / 0.14));
-    --tone-green: light-dark(#07795c, #52c290);
-    --tone-green-bg: light-dark(#ddf4ec, rgb(82 194 144 / 0.13));
-    --tone-amber: light-dark(#8f5a04, #e6b95c);
-    --tone-amber-bg: light-dark(#fdf0da, rgb(230 185 92 / 0.12));
-    --tone-rose: light-dark(#b33a56, #f28fa8);
-    --tone-rose-bg: light-dark(#fdebef, rgb(242 143 168 / 0.12));
-    --tone-red: light-dark(#bd3325, #f2686e);
-    --tone-red-bg: light-dark(#fdeae6, rgb(242 104 110 / 0.14));
+    /* For badges — neutral + Cursor signal hues (not navy fills) */
+    --tone-neutral: color-mix(in srgb, var(--cursor-base) 55%, transparent);
+    --tone-neutral-bg: color-mix(in srgb, var(--cursor-base) 7%, transparent);
+    --tone-blue: color-mix(in srgb, var(--cursor-base) 75%, transparent);
+    --tone-blue-bg: color-mix(in srgb, var(--cursor-base) 8%, transparent);
+    --tone-violet: color-mix(in srgb, var(--cursor-base) 75%, transparent);
+    --tone-violet-bg: color-mix(in srgb, var(--cursor-base) 8%, transparent);
+    --tone-green: #3fa266;
+    --tone-green-bg: color-mix(in srgb, #3fa266 15%, transparent);
+    --tone-amber: #f1b467;
+    --tone-amber-bg: color-mix(in srgb, #f1b467 12%, transparent);
+    --tone-rose: #e34671;
+    --tone-rose-bg: color-mix(in srgb, #e34671 12%, transparent);
+    --tone-red: #e34671;
+    --tone-red-bg: color-mix(in srgb, #e34671 14%, transparent);
 
     /* CodeMirror code editor. */
     --cm-bg: var(--card);
     --cm-fg: var(--foreground);
     --cm-caret: var(--foreground);
     --cm-border: var(--border);
-    --cm-selection: light-dark(#add6ff, #2c4f7c);
-    --cm-selection-match: light-dark(rgb(0 85 212 / 0.12), rgb(255 255 255 / 0.14));
-    --cm-search-match: light-dark(#ffe9a8, rgb(230 185 92 / 0.3));
-    --cm-active-line: light-dark(rgb(0 0 0 / 0.04), rgb(255 255 255 / 0.045));
+    --cm-selection: color-mix(in srgb, var(--cursor-base) 12%, transparent);
+    --cm-selection-match: color-mix(in srgb, var(--cursor-base) 14%, transparent);
+    --cm-search-match: color-mix(in srgb, #f1b467 30%, transparent);
+    --cm-active-line: color-mix(in srgb, var(--cursor-base) 4.5%, transparent);
     --cm-gutter-fg: var(--faint-foreground);
     --cm-gutter-active-fg: var(--foreground);
     --cm-button-bg: var(--muted);
     --cm-button-active-bg: var(--accent);
-    --cm-keyword: light-dark(#0055d4, #6aabec);
-    --cm-control: light-dark(#af00db, #c586c0);
-    --cm-variable: light-dark(#e45649, #9cdcfe);
-    --cm-type: light-dark(#0055d4, #4ec9b0);
-    --cm-function: light-dark(#795e26, #dcdcaa);
-    --cm-number: light-dark(#098658, #b5cea8);
-    --cm-operator: light-dark(#383a42, #d4d4d4);
-    --cm-regexp: light-dark(#af00db, #d16969);
-    --cm-string: light-dark(#50a14f, #ce9178);
-    --cm-comment: light-dark(#999, #7d8590);
+    --cm-keyword: var(--cursor-base);
+    --cm-control: color-mix(in srgb, var(--cursor-base) 75%, transparent);
+    --cm-variable: color-mix(in srgb, var(--cursor-base) 80%, transparent);
+    --cm-type: color-mix(in srgb, var(--cursor-base) 70%, transparent);
+    --cm-function: var(--cursor-base);
+    --cm-number: color-mix(in srgb, var(--cursor-base) 60%, transparent);
+    --cm-operator: color-mix(in srgb, var(--cursor-base) 80%, transparent);
+    --cm-regexp: #e34671;
+    --cm-string: color-mix(in srgb, var(--cursor-base) 65%, transparent);
+    --cm-comment: color-mix(in srgb, var(--cursor-base) 37%, transparent);
     --cm-link: var(--primary);
     --cm-invalid: var(--danger);
 
@@ -94,6 +121,10 @@
 
 
 /* Global */
+html {
+    color-scheme: dark;
+}
+
 html,
 body {
     height: 100%;
@@ -103,6 +134,13 @@ body {
 body {
     font-family: var(--font-sans);
     min-width: 320px;
+}
+
+/* Elevated surfaces — Cursor wash + subtle border, no navy, no glow */
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    box-shadow: none;
 }
 
 a {
@@ -139,7 +177,7 @@ table {
     tbody tr:hover {
         background-color: transparent;
         td {
-            border-bottom: 1px solid light-dark(#ccc, #3c4048);
+            border-bottom: 1px solid #2b2b2b;
         }
     }
 
@@ -155,7 +193,7 @@ table {
     border-color: var(--primary);
 
     &:not([data-variant="danger"]):not([data-variant="secondary"]) {
-        border-color: light-dark(#ddd, var(--input));
+        border-color: var(--input);
     }
 
     &:hover:not(:disabled):not([aria-disabled="true"]) {
@@ -204,7 +242,7 @@ ot-tabs:not(:defined) {
 
 [role="tablist"][data-variant="primary"] {
     margin-bottom: var(--space-6);
-    background-color: light-dark(#ededee, var(--muted));
+    background-color: var(--muted);
 }
 
 /* Fieldset-style cards. */
@@ -616,8 +654,8 @@ body[data-sidebar-layout] {
 
 aside[data-sidebar] {
     align-self: start;
-    background: transparent;
-    border-inline-end: 0;
+    background: var(--cursor-chrome);
+    border-inline-end: 1px solid var(--border);
     box-shadow: none;
     height: 100dvh;
     position: sticky;
@@ -658,7 +696,7 @@ aside[data-sidebar] {
 
     a:is(:hover, [aria-current]),
     summary:hover {
-        background: light-dark(rgb(0 85 212 / 0.08), rgb(255 255 255 / 0.08));
+        background: rgb(255 255 255 / 0.08);
         color: var(--foreground);
     }
 
@@ -1123,7 +1161,7 @@ td > .empty-state {
 }
 
 .media-picker-modal {
-    border-color: light-dark(var(--faint-foreground), var(--border));
+    border-color: var(--border);
     padding: 0;
     min-width: min(90vw, 900px);
     max-height: calc(100vh - 40px);
@@ -1752,7 +1790,7 @@ section.import {
     }
 
     > :is(a, [role="tab"]):is(:hover, [aria-selected="true"], [aria-current="page"]) {
-        background: light-dark(rgb(0 85 212 / 0.08), rgb(255 255 255 / 0.08));
+        background: rgb(255 255 255 / 0.08);
         color: var(--foreground);
     }
 }

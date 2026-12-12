@@ -88,30 +88,8 @@ var (
 
 // LoginPage renders the login page and handles the login form.
 func (a *App) LoginPage(c *echo.Context) error {
-	// Has the user been setup?
-	a.Lock()
-	needsUserSetup := a.needsUserSetup
-	a.Unlock()
-
-	if needsUserSetup {
-		return a.LoginSetupPage(c)
-	}
-
-	// Process POST login request.
-	var loginErr error
-	if c.Request().Method == http.MethodPost {
-		loginErr = a.doLogin(c)
-		if loginErr == nil {
-			return nil
-		}
-
-		if echo.StatusCode(loginErr) == http.StatusTooManyRequests {
-			return loginErr
-		}
-	}
-
-	// Render the page, with or without POST.
-	return a.renderLoginPage(c, loginErr)
+	// Auth is bypassed; send everyone straight to the admin.
+	return c.Redirect(http.StatusFound, uriAdmin)
 }
 
 // LoginSetupPage renders the first time user login page and handles the login form.
@@ -175,7 +153,14 @@ func (a *App) TwofaPage(c *echo.Context) error {
 
 // Logout logs a user out.
 func (a *App) Logout(c *echo.Context) error {
-	sess := c.Get(auth.SessionKey).(*simplesessions.Session)
+	sess, _ := c.Get(auth.SessionKey).(*simplesessions.Session)
+	if sess == nil {
+		return c.JSON(http.StatusOK, struct {
+			okResp
+			RedirectURL null.String `json:"redirect_url"`
+		}{okResp{true}, null.NewString(uriAdmin, true)})
+	}
+
 	token, err := sess.String(sess.Get("oidc_token"))
 	if err != nil {
 		a.log.Printf("error reading OIDC session token: %v", err)
@@ -191,6 +176,10 @@ func (a *App) Logout(c *echo.Context) error {
 		if err != nil {
 			a.log.Printf("error getting OIDC logout URL: %v", err)
 		}
+	}
+
+	if logoutURL == "" {
+		logoutURL = uriAdmin
 	}
 
 	return c.JSON(http.StatusOK, struct {

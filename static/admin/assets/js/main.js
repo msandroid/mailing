@@ -32,18 +32,13 @@ function setupAlpine() {
     normalizeTags: u.normalizeTags,
     niceDate: u.niceDate,
 
-    theme: localStorage.getItem('theme') || 'auto',
+    theme: 'dark',
 
-    setTheme(mode) {
-      this.theme = mode;
-
-      if (mode === 'auto') {
-        localStorage.removeItem('theme');
-        document.documentElement.style.colorScheme = '';
-      } else {
-        localStorage.setItem('theme', mode);
-        document.documentElement.style.colorScheme = mode;
-      }
+    setTheme() {
+      // MODE Black: dark-only.
+      this.theme = 'dark';
+      localStorage.setItem('theme', 'dark');
+      document.documentElement.style.colorScheme = 'dark';
     },
 
     // Trigger an app restart (from the "needs restart" notice), then poll the

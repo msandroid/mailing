@@ -158,6 +158,21 @@ type ListRole struct {
 	Lists    []ListPermission `db:"-" json:"lists"`
 }
 
+// GuestSuperAdmin returns an in-memory super-admin used when auth is bypassed.
+func GuestSuperAdmin() User {
+	u := User{
+		Username:      "guest",
+		Name:          "Guest",
+		Type:          UserTypeUser,
+		Status:        UserStatusEnabled,
+		UserRoleID:    SuperAdminRoleID,
+		PasswordLogin: false,
+	}
+	u.UserRole.ID = SuperAdminRoleID
+	u.UserRole.Name = "Super Admin"
+	return u
+}
+
 // HasPerm checks if the user has a specific permission.
 func (u *User) HasPerm(perm string) bool {
 	// Short-circuit if the user is the primordial super admin.

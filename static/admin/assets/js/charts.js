@@ -1,7 +1,7 @@
 import Chart from 'chart.js/auto';
 import { niceDate } from './utils.js';
 
-const FONT_FAMILY = "'Geist', sans-serif";
+const FONT_FAMILY = "'Ubuntu', sans-serif";
 
 // Resolve theme variables to a concrete color for canvas rendering.
 export function chartThemeColor(name) {

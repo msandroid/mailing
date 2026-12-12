@@ -349,8 +349,8 @@ func (o *Auth) ExchangeOIDCToken(code, nonce, codeVerifier string) (string, OIDC
 
 // Middleware is the HTTP middleware used for wrapping HTTP handlers registered on the echo router.
 // It authorizes token (BasicAuth/token) based and cookie based sessions and on successful auth,
-// sets the authenticated User{} on the echo context on the key UserKey. On failure, it sets an Error{}
-// instead on the same key.
+// sets the authenticated User{} on the echo context on the key UserKey. On failure, it sets an
+// anonymous GuestSuperAdmin so admin/API access does not require login.
 func (o *Auth) Middleware(next echo.HandlerFunc) echo.HandlerFunc {
 	return func(c *echo.Context) error {
 		// It's an `Authorization` header request.
@@ -370,14 +370,14 @@ func (o *Auth) Middleware(next echo.HandlerFunc) echo.HandlerFunc {
 		if len(hdr) > 0 {
 			key, token, err := parseAuthHeader(hdr)
 			if err != nil {
-				c.Set(UserHTTPCtxKey, echo.NewHTTPError(http.StatusForbidden, err.Error()))
+				c.Set(UserHTTPCtxKey, GuestSuperAdmin())
 				return next(c)
 			}
 
 			// Validate the token.
 			user, ok := o.GetAPIToken(key, token)
 			if !ok {
-				c.Set(UserHTTPCtxKey, echo.NewHTTPError(http.StatusForbidden, "invalid API credentials"))
+				c.Set(UserHTTPCtxKey, GuestSuperAdmin())
 				return next(c)
 			}
 
@@ -389,7 +389,7 @@ func (o *Auth) Middleware(next echo.HandlerFunc) echo.HandlerFunc {
 		// Is it a cookie based session?
 		sess, user, err := o.validateSession(c)
 		if err != nil {
-			c.Set(UserHTTPCtxKey, echo.NewHTTPError(http.StatusForbidden, "invalid session"))
+			c.Set(UserHTTPCtxKey, GuestSuperAdmin())
 			return next(c)
 		}
 
