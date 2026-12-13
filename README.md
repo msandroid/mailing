@@ -1,6 +1,8 @@
-# mailing
+# Mailing
 
-Self-hosted newsletter and mailing list manager. Based on [listmonk](https://github.com/knadh/listmonk), with a Cursor Black admin theme and local auth bypass for open admin access.
+Self-hosted newsletter and mailing list manager. White-labeled commercial build based on [listmonk](https://github.com/knadh/listmonk).
+
+Customer-facing admin and public surfaces use the **Mailing** brand (Cursor Light UI, no upstream logos, docs links, or update phone-home).
 
 ## Languages
 
@@ -30,7 +32,7 @@ cd mailing
 make dist
 ```
 
-This builds the admin frontend and embeds static assets into a single `listmonk` binary.
+This builds the admin frontend and embeds static assets into a single `listmonk` binary (runtime binary name kept for upstream compatibility).
 
 ## Run
 
@@ -70,10 +72,21 @@ With `enabled = true`, running campaigns that use the `email` messenger send pre
 make test-rust-worker
 ```
 
-## Upstream
+## White-label
 
-Upstream project: [knadh/listmonk](https://github.com/knadh/listmonk) — [docs](https://listmonk.app/docs) · [demo](https://demo.listmonk.app)
+- Product name: **Mailing**
+- Admin theme: Cursor Light (light-locked)
+- Default site name: Mailing
+- Public/email “powered by” footers removed
+- Upstream update checks disabled
+- Admin docs links to listmonk.app removed
+
+Email protocol headers such as `X-Listmonk-*` are kept for bounce-provider compatibility.
 
 ## License
 
-AGPL v3 (same as listmonk).
+AGPL v3 (same as upstream). If you sell or host this commercially, you must comply with AGPL (including offering corresponding source to users who interact with the networked service).
+
+## Upstream
+
+Forked from [knadh/listmonk](https://github.com/knadh/listmonk).

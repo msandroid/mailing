@@ -39,7 +39,7 @@
 	<div id="app" data-sidebar-layout>
 		<aside data-sidebar>
 			<header class="sidebar-branding">
-				<a href="{{ URI "/admin" }}"><img src="{{ URI "/admin/static/logo.svg" }}?v={{ .AssetVersion }}" alt="listmonk" /></a>
+				<a href="{{ URI "/admin" }}"><img src="{{ URI "/admin/static/logo.svg" }}?v={{ .AssetVersion }}" alt="{{ .SiteName }}" /></a>
 			</header>
 			{{ template "admin-sidebar" . }}
 
@@ -54,7 +54,7 @@
 					<button data-sidebar-toggle type="button" aria-label="Toggle sidebar menu" class="small">
 						{{ Icon "menu" }}
 					</button>
-					<a href="{{ URI "/admin" }}"><img src="{{ URI "/admin/static/favicon.png" }}?v={{ .AssetVersion }}" alt="listmonk" /></a>
+					<a href="{{ URI "/admin" }}"><img src="{{ URI "/admin/static/favicon.png" }}?v={{ .AssetVersion }}" alt="{{ .SiteName }}" /></a>
 				</div>
 				{{ with .Data.Profile }}
 					<ot-dropdown>

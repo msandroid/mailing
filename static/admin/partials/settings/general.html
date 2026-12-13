@@ -10,21 +10,21 @@
 		<label data-field>
 			{{ .L.T "settings.general.rootURL" }}
 			<input name="app.root_url" type="url" pattern="https?://.*" maxlength="300" required
-				placeholder="https://listmonk.yoursite.com" x-model="form['app.root_url']" />
+				placeholder="https://mail.yoursite.com" x-model="form['app.root_url']" />
 			<small data-hint>{{ .L.T "settings.general.rootURLHelp" }}</small>
 		</label>
 
 		<label data-field>
 			{{ .L.T "settings.general.logoURL" }}
 			<input name="app.logo_url" type="url" pattern="https?://.*" maxlength="300"
-				placeholder="https://listmonk.yoursite.com/logo.png" x-model="form['app.logo_url']" />
+				placeholder="https://mail.yoursite.com/logo.png" x-model="form['app.logo_url']" />
 			<small data-hint>{{ .L.T "settings.general.logoURLHelp" }}</small>
 		</label>
 
 		<label data-field>
 			{{ .L.T "settings.general.faviconURL" }}
 			<input name="app.favicon_url" type="url" pattern="https?://.*" maxlength="300"
-				placeholder="https://listmonk.yoursite.com/favicon.png" x-model="form['app.favicon_url']" />
+				placeholder="https://mail.yoursite.com/favicon.png" x-model="form['app.favicon_url']" />
 			<small data-hint>{{ .L.T "settings.general.faviconURLHelp" }}</small>
 		</label>
 		<div data-field>
@@ -35,7 +35,7 @@
 				{{- end }}
 			</select>
 			<small data-hint>
-				<a href="https://listmonk.app/docs/i18n/#additional-language-packs" target="_blank" rel="noopener noreferrer">{{ .L.T "globals.buttons.more" }} &rarr;</a>
+				
 			</small>
 		</div>
 	</fieldset>
@@ -45,7 +45,7 @@
 		<label data-field>
 			{{ .L.T "settings.general.fromEmail" }}
 			<textarea name="app.from_email" rows="4"
-				placeholder="Listmonk <noreply@listmonk.yoursite.com>" x-model="form['app.from_email']"></textarea>
+				placeholder="Mailing <noreply@mail.yoursite.com>" x-model="form['app.from_email']"></textarea>
 			<small data-hint>{{ .L.T "settings.general.fromEmailHelp" }}</small>
 		</label>
 

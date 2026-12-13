@@ -10,7 +10,8 @@ import (
 	"golang.org/x/mod/semver"
 )
 
-const updateCheckURL = "https://update.listmonk.app/update.json"
+// Disabled for white-label builds; keep the setting UI but do not phone home.
+const updateCheckURL = ""
 
 type AppUpdate struct {
 	Update struct {
@@ -41,6 +42,9 @@ func (a *App) checkUpdates(curVersion string, interval time.Duration) {
 	curVersion = reSemver.ReplaceAllString(curVersion, "")
 
 	fnCheck := func() {
+		if updateCheckURL == "" {
+			return
+		}
 		resp, err := http.Get(updateCheckURL)
 		if err != nil {
 			a.log.Printf("error checking for remote update: %v", err)

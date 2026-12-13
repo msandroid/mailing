@@ -29,5 +29,6 @@ max_open = 25
 max_idle = 25
 max_lifetime = "300s"
 
-# Optional space separated Postgres DSN params. eg: "application_name=listmonk gssencmode=disable"
+# Optional space separated Postgres DSN params. eg: "application_name=mailing gssencmode=disable"
 params = ""
+

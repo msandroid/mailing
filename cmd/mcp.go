@@ -452,7 +452,7 @@ func (a *App) handleMcpReq(c *echo.Context, req mcpReq) (any, *mcpErr) {
 		return map[string]any{
 			"protocolVersion": ver,
 			"capabilities":    map[string]any{"tools": map[string]any{}},
-			"serverInfo":      map[string]any{"name": "listmonk", "version": versionString},
+			"serverInfo":      map[string]any{"name": "mailing", "version": versionString},
 		}, nil
 
 	case "ping":

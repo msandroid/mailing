@@ -232,7 +232,7 @@ CREATE TABLE settings (
 DROP INDEX IF EXISTS idx_settings_key; CREATE INDEX idx_settings_key ON settings(key);
 INSERT INTO settings (key, value) VALUES
     ('internal.secret_key', '""'),
-    ('app.site_name', '"Mailing list"'),
+    ('app.site_name', '"Mailing"'),
     ('app.root_url', '"http://localhost:9000"'),
     ('app.favicon_url', '""'),
     ('app.from_email', '["listmonk <noreply@listmonk.yoursite.com>"]'),
@@ -252,7 +252,7 @@ INSERT INTO settings (key, value) VALUES
     ('app.show_optin_page', 'true'),
     ('app.enable_public_archive_rss_content', 'true'),
     ('app.send_optin_confirmation', 'true'),
-    ('app.check_updates', 'true'),
+    ('app.check_updates', 'false'),
     ('app.notify_emails', '[]'),
     ('app.lang', '"en"'),
     ('privacy.individual_tracking', 'false'),

@@ -23,7 +23,7 @@ const (
 		<h3>Sub heading</h3>
 		<p>Nam luctus dui non placerat mattis. Morbi non accumsan orci, vel interdum urna. Duis faucibus id nunc ut euismod. Curabitur et eros id erat feugiat fringilla in eget neque. Aliquam accumsan cursus eros sed faucibus.</p>
 
-		<p>Here is a link to <a href="https://listmonk.app" target="_blank">listmonk</a>.</p>`
+		<p>Here is a link to <a href="https://example.com" target="_blank">your site</a>.</p>`
 )
 
 var (
@@ -312,7 +312,7 @@ func (a *App) previewTemplate(tpl models.Template) ([]byte, error) {
 			UUID:         dummyUUID,
 			Name:         a.i18n.T("templates.dummyName"),
 			Subject:      a.i18n.T("templates.dummySubject"),
-			FromEmail:    "dummy-campaign@listmonk.app",
+			FromEmail:    "dummy-campaign@example.com",
 			TemplateBody: tpl.Body,
 			Body:         dummyTpl,
 		}
