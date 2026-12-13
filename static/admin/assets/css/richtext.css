@@ -87,7 +87,7 @@ richtext-editor {
     position: relative;
     min-height: 500px;
     padding: var(--space-4);
-    font-family: "Ubuntu", var(--font-sans), sans-serif;
+    font-family: var(--font-sans), sans-serif;
     font-size: 15px;
     line-height: 1.5;
     outline: none;

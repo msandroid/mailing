@@ -32,13 +32,13 @@ function setupAlpine() {
     normalizeTags: u.normalizeTags,
     niceDate: u.niceDate,
 
-    theme: 'dark',
+    theme: 'light',
 
     setTheme() {
-      // MODE Black: dark-only.
-      this.theme = 'dark';
-      localStorage.setItem('theme', 'dark');
-      document.documentElement.style.colorScheme = 'dark';
+      // Cursor Light: light-only.
+      this.theme = 'light';
+      localStorage.setItem('theme', 'light');
+      document.documentElement.style.colorScheme = 'light';
     },
 
     // Trigger an app restart (from the "needs restart" notice), then poll the

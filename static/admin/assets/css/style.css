@@ -1,66 +1,33 @@
-/* Fonts — MODE Design System uses Ubuntu */
-@font-face {
-  font-family: 'Ubuntu';
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-  src: url('./fonts/Ubuntu-Regular.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Ubuntu';
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-  src: url('./fonts/Ubuntu-Medium.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Ubuntu';
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-  src: url('./fonts/Ubuntu-Bold.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Ubuntu';
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-  src: url('./fonts/Ubuntu-Italic.woff2') format('woff2');
-}
-
-/* Theme — Cursor Black neutrals (no navy). Content #181818, chrome #141414,
-   overlays from #E4E4E4 at low alpha (Cursor Dark Anysphere). */
+/* Theme — Cursor Light. Content #ffffff, chrome #f5f5f5,
+   overlays from #171717 at low alpha (quiet Cursor chrome). */
 * {
-    --cursor-base: #e4e4e4;
-    --cursor-chrome: #141414;
-    --cursor-content: #181818;
+    --cursor-base: #171717;
+    --cursor-chrome: #f5f5f5;
+    --cursor-content: #ffffff;
 
     --body: var(--cursor-content);
-    --card: color-mix(in srgb, var(--cursor-base) 4%, var(--cursor-content));
+    --card: var(--cursor-content);
     --faint: var(--cursor-chrome);
     --muted: color-mix(in srgb, var(--cursor-base) 4%, var(--cursor-content));
-    --secondary: color-mix(in srgb, var(--cursor-base) 7%, var(--cursor-content));
-    --accent: color-mix(in srgb, var(--cursor-base) 12%, var(--cursor-content));
+    --secondary: color-mix(in srgb, var(--cursor-base) 6%, var(--cursor-content));
+    --accent: color-mix(in srgb, var(--cursor-base) 10%, var(--cursor-content));
     --background: var(--cursor-content);
     --foreground: color-mix(in srgb, var(--cursor-base) 92%, transparent);
     --card-foreground: color-mix(in srgb, var(--cursor-base) 92%, transparent);
-    --secondary-foreground: color-mix(in srgb, var(--cursor-base) 92%, transparent);
-    --muted-foreground: color-mix(in srgb, var(--cursor-base) 55%, transparent);
-    --faint-foreground: color-mix(in srgb, var(--cursor-base) 37%, transparent);
-    --primary: var(--cursor-base);
-    --primary-foreground: var(--cursor-chrome);
-    --ring: color-mix(in srgb, var(--cursor-base) 15%, transparent);
-    --border: color-mix(in srgb, var(--cursor-base) 7%, transparent);
-    --input: color-mix(in srgb, var(--cursor-base) 7%, transparent);
-    --danger: #e34671;
-    --danger-foreground: var(--cursor-chrome);
-    --success: #3fa266;
+    --secondary-foreground: color-mix(in srgb, var(--cursor-base) 80%, transparent);
+    --muted-foreground: color-mix(in srgb, var(--cursor-base) 50%, transparent);
+    --faint-foreground: color-mix(in srgb, var(--cursor-base) 40%, transparent);
+    --primary: #171717;
+    --primary-foreground: #ffffff;
+    --ring: color-mix(in srgb, var(--cursor-base) 18%, transparent);
+    --border: color-mix(in srgb, var(--cursor-base) 8%, transparent);
+    --input: color-mix(in srgb, var(--cursor-base) 10%, transparent);
+    --danger: #c62828;
+    --danger-foreground: #ffffff;
+    --success: #2e7d32;
     --success-foreground: #ffffff;
-    --warning: #f1b467;
-    --warning-foreground: var(--cursor-chrome);
+    --warning: #ed6c02;
+    --warning-foreground: #ffffff;
     /* Cursor: depth from luminance, not heavy shadows */
     --shadow-small: none;
     --shadow-medium: none;
@@ -71,47 +38,47 @@
     --radius-large: 0.625rem;
 
     --container-max: 1300px;
-    --font-sans: "Ubuntu", system-ui, sans-serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
 
-    /* For badges — neutral + Cursor signal hues (not navy fills) */
+    /* For badges */
     --tone-neutral: color-mix(in srgb, var(--cursor-base) 55%, transparent);
-    --tone-neutral-bg: color-mix(in srgb, var(--cursor-base) 7%, transparent);
-    --tone-blue: color-mix(in srgb, var(--cursor-base) 75%, transparent);
-    --tone-blue-bg: color-mix(in srgb, var(--cursor-base) 8%, transparent);
-    --tone-violet: color-mix(in srgb, var(--cursor-base) 75%, transparent);
-    --tone-violet-bg: color-mix(in srgb, var(--cursor-base) 8%, transparent);
-    --tone-green: #3fa266;
-    --tone-green-bg: color-mix(in srgb, #3fa266 15%, transparent);
-    --tone-amber: #f1b467;
-    --tone-amber-bg: color-mix(in srgb, #f1b467 12%, transparent);
-    --tone-rose: #e34671;
-    --tone-rose-bg: color-mix(in srgb, #e34671 12%, transparent);
-    --tone-red: #e34671;
-    --tone-red-bg: color-mix(in srgb, #e34671 14%, transparent);
+    --tone-neutral-bg: color-mix(in srgb, var(--cursor-base) 6%, transparent);
+    --tone-blue: color-mix(in srgb, var(--cursor-base) 70%, transparent);
+    --tone-blue-bg: color-mix(in srgb, var(--cursor-base) 6%, transparent);
+    --tone-violet: color-mix(in srgb, var(--cursor-base) 70%, transparent);
+    --tone-violet-bg: color-mix(in srgb, var(--cursor-base) 6%, transparent);
+    --tone-green: #2e7d32;
+    --tone-green-bg: color-mix(in srgb, #2e7d32 12%, transparent);
+    --tone-amber: #ed6c02;
+    --tone-amber-bg: color-mix(in srgb, #ed6c02 12%, transparent);
+    --tone-rose: #c62828;
+    --tone-rose-bg: color-mix(in srgb, #c62828 10%, transparent);
+    --tone-red: #c62828;
+    --tone-red-bg: color-mix(in srgb, #c62828 10%, transparent);
 
     /* CodeMirror code editor. */
     --cm-bg: var(--card);
     --cm-fg: var(--foreground);
     --cm-caret: var(--foreground);
     --cm-border: var(--border);
-    --cm-selection: color-mix(in srgb, var(--cursor-base) 12%, transparent);
-    --cm-selection-match: color-mix(in srgb, var(--cursor-base) 14%, transparent);
-    --cm-search-match: color-mix(in srgb, #f1b467 30%, transparent);
-    --cm-active-line: color-mix(in srgb, var(--cursor-base) 4.5%, transparent);
+    --cm-selection: color-mix(in srgb, var(--cursor-base) 10%, transparent);
+    --cm-selection-match: color-mix(in srgb, var(--cursor-base) 12%, transparent);
+    --cm-search-match: color-mix(in srgb, #ed6c02 22%, transparent);
+    --cm-active-line: color-mix(in srgb, var(--cursor-base) 4%, transparent);
     --cm-gutter-fg: var(--faint-foreground);
     --cm-gutter-active-fg: var(--foreground);
     --cm-button-bg: var(--muted);
     --cm-button-active-bg: var(--accent);
-    --cm-keyword: var(--cursor-base);
-    --cm-control: color-mix(in srgb, var(--cursor-base) 75%, transparent);
+    --cm-keyword: #171717;
+    --cm-control: color-mix(in srgb, var(--cursor-base) 70%, transparent);
     --cm-variable: color-mix(in srgb, var(--cursor-base) 80%, transparent);
-    --cm-type: color-mix(in srgb, var(--cursor-base) 70%, transparent);
-    --cm-function: var(--cursor-base);
+    --cm-type: color-mix(in srgb, var(--cursor-base) 65%, transparent);
+    --cm-function: #171717;
     --cm-number: color-mix(in srgb, var(--cursor-base) 60%, transparent);
-    --cm-operator: color-mix(in srgb, var(--cursor-base) 80%, transparent);
-    --cm-regexp: #e34671;
-    --cm-string: color-mix(in srgb, var(--cursor-base) 65%, transparent);
-    --cm-comment: color-mix(in srgb, var(--cursor-base) 37%, transparent);
+    --cm-operator: color-mix(in srgb, var(--cursor-base) 75%, transparent);
+    --cm-regexp: #c62828;
+    --cm-string: color-mix(in srgb, var(--cursor-base) 55%, transparent);
+    --cm-comment: color-mix(in srgb, var(--cursor-base) 40%, transparent);
     --cm-link: var(--primary);
     --cm-invalid: var(--danger);
 
@@ -122,7 +89,7 @@
 
 /* Global */
 html {
-    color-scheme: dark;
+    color-scheme: light;
 }
 
 html,
@@ -136,7 +103,7 @@ body {
     min-width: 320px;
 }
 
-/* Elevated surfaces — Cursor wash + subtle border, no navy, no glow */
+/* Elevated surfaces — Cursor Light white cards + subtle border */
 .card {
     background: var(--card);
     border: 1px solid var(--border);
@@ -660,6 +627,7 @@ aside[data-sidebar] {
     height: 100dvh;
     position: sticky;
     top: 0;
+
 
     > .sidebar-branding {
         display: flex;
