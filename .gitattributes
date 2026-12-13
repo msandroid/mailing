@@ -2,6 +2,7 @@
 VERSION export-subst
 * text=auto eol=lf
 *.go linguist-language=Go
+*.rs linguist-language=Rust
 *.js linguist-language=JavaScript
 *.ts linguist-language=TypeScript
 *.css linguist-language=CSS

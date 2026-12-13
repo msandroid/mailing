@@ -23,6 +23,7 @@ import (
 	"github.com/Masterminds/sprig/v3"
 	"github.com/knadh/listmonk/internal/i18n"
 	"github.com/knadh/listmonk/internal/notifs"
+	"github.com/knadh/listmonk/internal/rustworker"
 	"github.com/knadh/listmonk/internal/urlsign"
 	"github.com/knadh/listmonk/models"
 	"golang.org/x/text/cases"
@@ -130,6 +131,10 @@ type Manager struct {
 	slidingStart time.Time
 
 	tplFuncs template.FuncMap
+
+	rustClient *rustworker.Client
+	rustSMTP   *rustworker.SMTPConfig
+	rustDryRun bool
 }
 
 // CampaignMessage represents an instance of campaign message to be pushed out,
@@ -183,6 +188,13 @@ type Config struct {
 	// (exposed to the internet, private etc.) where only one does campaign
 	// processing while the others handle other kinds of traffic.
 	ScanCampaigns bool
+
+	// RustWorker delegates MIME build + SMTP (and optional minijinja render)
+	// to the mailing-worker binary. When nil/disabled, the Go messenger path is used.
+	RustWorkerEnabled bool
+	RustWorkerAddr    string
+	RustWorkerDryRun  bool
+	RustWorkerSMTP    *rustworker.SMTPConfig
 }
 
 var pushTimeout = time.Second * 3
@@ -218,6 +230,13 @@ func New(cfg Config, store Store, i *i18n.I18n, signer *urlsign.Signer, l *log.L
 		slidingStart: time.Now(),
 	}
 	m.tplFuncs = m.makeGnericFuncMap()
+
+	if cfg.RustWorkerEnabled {
+		m.rustClient = rustworker.New(rustworker.Config{Address: cfg.RustWorkerAddr})
+		m.rustSMTP = cfg.RustWorkerSMTP
+		m.rustDryRun = cfg.RustWorkerDryRun
+		m.log.Printf("rust mailing-worker enabled at %s (dry_run=%v)", cfg.RustWorkerAddr, cfg.RustWorkerDryRun)
+	}
 
 	return m
 }
@@ -530,6 +549,47 @@ func (m *Manager) scanCampaigns(tick time.Duration) {
 	}
 }
 
+// pushViaRust sends a pre-rendered campaign message through mailing-worker.
+func (m *Manager) pushViaRust(msg CampaignMessage, out models.Message) error {
+	headers := make(map[string]string, len(out.Headers))
+	for k, vals := range out.Headers {
+		if len(vals) > 0 {
+			headers[k] = vals[0]
+		}
+	}
+
+	job := rustworker.MessageJob{
+		SubscriberID: int64(msg.Subscriber.ID),
+		Engine:       "pre_rendered",
+		From:         out.From,
+		To:           msg.to,
+		Subject:      out.Subject,
+		Body:         string(out.Body),
+		AltBody:      string(out.AltBody),
+		ContentType:  out.ContentType,
+		Headers:      headers,
+	}
+
+	resp, err := m.rustClient.Send([]rustworker.MessageJob{job}, m.rustSMTP, m.rustDryRun)
+	if err != nil {
+		return err
+	}
+	if len(resp.Results) == 0 {
+		if resp.Error != nil {
+			return fmt.Errorf("rust worker: %s", *resp.Error)
+		}
+		return fmt.Errorf("rust worker returned no results")
+	}
+	r := resp.Results[0]
+	if !r.OK {
+		if r.Error != nil {
+			return fmt.Errorf("%s", *r.Error)
+		}
+		return fmt.Errorf("rust worker send failed")
+	}
+	return nil
+}
+
 // worker is a blocking function that perpetually listents to events (message) on different
 // queues and processes them.
 func (m *Manager) worker() {
@@ -590,8 +650,14 @@ func (m *Manager) worker() {
 			// Set the headers.
 			out.Headers = h
 
-			// Push the message to the messenger.
-			err := m.messengers[msg.Campaign.Messenger].Push(out)
+			// Push via Rust worker (MIME + SMTP) when enabled for the email messenger,
+			// otherwise use the built-in Go messenger path.
+			var err error
+			if m.rustClient != nil && msg.Campaign.Messenger == "email" {
+				err = m.pushViaRust(msg, out)
+			} else {
+				err = m.messengers[msg.Campaign.Messenger].Push(out)
+			}
 			if err != nil {
 				m.log.Printf("error sending message in campaign %s: subscriber %d: %v", msg.Campaign.Name, msg.Subscriber.ID, err)
 			}

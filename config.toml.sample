@@ -5,6 +5,15 @@
 # port, use port 80 (this will require running with elevated permissions).
 address = "localhost:9000"
 
+# Optional Rust hot-path worker for campaign MIME build + SMTP.
+# Build with: cargo build --release -p mailing-worker
+# Run with:   ./target/release/mailing-worker --listen 127.0.0.1:9070
+[app.rust_worker]
+enabled = false
+address = "127.0.0.1:9070"
+# When true, worker builds MIME but does not open SMTP connections.
+dry_run = false
+
 # Database.
 [db]
 host = "localhost"

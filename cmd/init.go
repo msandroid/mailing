@@ -52,6 +52,7 @@ import (
 	"github.com/knadh/listmonk/internal/messenger/email"
 	"github.com/knadh/listmonk/internal/messenger/postback"
 	"github.com/knadh/listmonk/internal/notifs"
+	"github.com/knadh/listmonk/internal/rustworker"
 	"github.com/knadh/listmonk/internal/subimporter"
 	"github.com/knadh/listmonk/internal/urlsign"
 	"github.com/knadh/listmonk/models"
@@ -714,6 +715,10 @@ func initCampaignManager(msgrs []manager.Messenger, q *models.Queries, u *UrlCon
 		SlidingWindowRate:     ko.Int("app.message_sliding_window_rate"),
 		ScanInterval:          time.Second * 5,
 		ScanCampaigns:         !ko.Bool("passive"),
+		RustWorkerEnabled:     ko.Bool("app.rust_worker.enabled"),
+		RustWorkerAddr:        rustWorkerAddr(ko),
+		RustWorkerDryRun:      ko.Bool("app.rust_worker.dry_run"),
+		RustWorkerSMTP:        rustWorkerSMTPFromConfig(ko),
 	}, newManagerStore(q, co, md), i, u.Signer, lo)
 
 	// Attach all messengers to the campaign manager.
@@ -722,6 +727,47 @@ func initCampaignManager(msgrs []manager.Messenger, q *models.Queries, u *UrlCon
 	}
 
 	return mgr
+}
+
+func rustWorkerAddr(ko *koanf.Koanf) string {
+	if addr := ko.String("app.rust_worker.address"); addr != "" {
+		return addr
+	}
+	return "127.0.0.1:9070"
+}
+
+// rustWorkerSMTPFromConfig picks the first enabled SMTP server for the Rust worker.
+func rustWorkerSMTPFromConfig(ko *koanf.Koanf) *rustworker.SMTPConfig {
+	for _, item := range ko.Slices("smtp") {
+		if !item.Bool("enabled") {
+			continue
+		}
+		tlsType := item.String("tls_type")
+		tls := "starttls"
+		switch tlsType {
+		case "none", "":
+			if tlsType == "none" {
+				tls = "none"
+			}
+		case "TLS":
+			tls = "tls"
+		case "STARTTLS":
+			tls = "starttls"
+		}
+		port := uint16(item.Int("port"))
+		if port == 0 {
+			port = 25
+		}
+		return &rustworker.SMTPConfig{
+			Host:          item.String("host"),
+			Port:          port,
+			Username:      item.String("username"),
+			Password:      item.String("password"),
+			TLS:           tls,
+			HelloHostname: item.String("hello_hostname"),
+		}
+	}
+	return nil
 }
 
 // initTxTemplates initializes and compiles the transactional templates and caches them in-memory.

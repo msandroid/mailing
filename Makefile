@@ -117,6 +117,19 @@ clean:
 test:
 	go test ./...
 
+# Build the Rust campaign hot-path worker (MIME + SMTP).
+.PHONY: build-rust-worker
+build-rust-worker:
+	cargo build --release -p mailing-worker
+
+.PHONY: test-rust-worker
+test-rust-worker:
+	cargo test -p mailing-worker
+	cargo run -p mailing-worker --quiet -- --listen 127.0.0.1:19070 & echo $$! > .mailing-worker.pid; \
+	sleep 1; \
+	go test ./internal/rustworker/ -count=1 -run TestWorkerIntegration; \
+	kill `cat .mailing-worker.pid` 2>/dev/null || true; rm -f .mailing-worker.pid
+
 # Bundle all static assets including the SSR admin frontend into the ./listmonk binary
 # using stuffbin.
 .PHONY: dist
